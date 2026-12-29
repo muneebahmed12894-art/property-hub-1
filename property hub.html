@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <title>PropertyHub Pakistan</title>
     <meta charset="UTF-8">
     <meta name="description" content="Buy, Sell and Rent Properties in Pakistan">
@@ -133,6 +134,28 @@ footer {
 </head>
 
 <body>
+    <script>
+  emailjs.init({
+    publicKey: "YOUR_PUBLIC_KEY"
+  });
+
+  document.getElementById("contact-form")
+    .addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      emailjs.sendForm(
+        "YOUR_SERVICE_ID",
+        "YOUR_TEMPLATE_ID",
+        this
+      ).then(function() {
+        alert("Your inquiry has been sent successfully!");
+        document.getElementById("contact-form").reset();
+      }).catch(function(error) {
+        alert("Message could not be sent. Please try again.");
+        console.log(error);
+      });
+    });
+</script>
 
 <header>
     <div class="logo">PropertyHub</div>
@@ -234,6 +257,31 @@ function searchProperty() {
     });
 }
 </script>
+    <section class="contact" id="contact">
+    <h2>Contact DreamEstate</h2>
+    <p>Send us your property inquiry and our team will contact you.</p>
+
+    <form id="contact-form">
+        <input type="text" name="from_name"
+               placeholder="Your Name" required>
+
+        <input type="email" name="reply_to"
+               placeholder="Your Email" required>
+
+        <input type="tel" name="phone"
+               placeholder="Your Phone Number" required>
+
+        <input type="text" name="property"
+               placeholder="Property Interested In">
+
+        <textarea name="message"
+                  placeholder="Write your message"
+                  required></textarea>
+
+        <button type="submit">Send Inquiry</button>
+    </form>
+</section>
 
 </body>
 </html>
+
