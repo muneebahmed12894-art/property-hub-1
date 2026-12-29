@@ -218,6 +218,9 @@ function searchProperty() {
     let cards = document.querySelectorAll(".card");
 
     cards.forEach(function(card) {
+        emailjs.init({
+    publicKey: JkxomxCYIc3KwT86E
+});
 
         let propertyType = card.dataset.type;
         let propertyCity = card.dataset.city;
