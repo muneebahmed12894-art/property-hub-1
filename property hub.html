@@ -1,153 +1,333 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>PropertyHub Pakistan</title>
     <meta charset="UTF-8">
-    <meta name="description" content="Buy, Sell and Rent Properties in Pakistan">
-    <link rel="canonical" href="https://www.propertyhub.pk/">
-</head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PropertyHub Pakistan</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
+    <title>PropertyHub Pakistan</title>
 
-body {
-    background: #f5f7f5;
-}
+    <meta name="description"
+          content="Buy, Sell and Rent Properties in Pakistan">
 
-header {
-    background: #087d48;
-    color: white;
-    padding: 20px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
 
-.logo {
-    font-size: 26px;
-    font-weight: bold;
-}
+    html {
+        scroll-behavior: smooth;
+    }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    margin-left: 20px;
-}
+    body {
+        background: #f5f7f5;
+        width: 100%;
+        overflow-x: hidden;
+    }
 
-.hero {
-    background: linear-gradient(#0008,#0008),
-    url("https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1400");
-    background-size: cover;
-    background-position: center;
-    padding: 100px 20px;
-    text-align: center;
-    color: white;
-}
 
-.hero h1 {
-    font-size: 38px;
-    margin-bottom: 15px;
-}
+    header {
+        background: #087d48;
+        color: white;
+        padding: 20px 7%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
 
-.search-box {
-    background: white;
-    padding: 20px;
-    max-width: 900px;
-    margin: 30px auto 0;
-    border-radius: 10px;
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
+    .logo {
+        font-size: 26px;
+        font-weight: bold;
+    }
 
-input, select {
-    padding: 13px;
-    flex: 1;
-    min-width: 140px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-}
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
 
-button {
-    background: #087d48;
-    color: white;
-    padding: 13px 25px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
+    nav a {
+        color: white;
+        text-decoration: none;
+        font-size: 15px;
+    }
 
-h2 {
-    text-align: center;
-    margin: 40px 0 25px;
-}
+    nav a:hover {
+        color: #c8f7d9;
+    }
 
-.properties {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
-    gap: 25px;
-    padding: 20px 7%;
-}
 
-.card {
-    background: white;
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 3px 12px #0001;
-}
+    .hero {
+        background:
+        linear-gradient(#0009,#0009),
+        url("https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1400");
 
-.card img {
-    width: 100%;
-    height: 190px;
-    object-fit: cover;
-}
+        background-size: cover;
+        background-position: center;
 
-.details {
-    padding: 18px;
-}
+        padding: 100px 20px;
+        text-align: center;
+        color: white;
+    }
 
-.price {
-    color: #087d48;
-    font-size: 21px;
-    font-weight: bold;
-    margin: 12px 0;
-}
+    .hero h1 {
+        font-size: clamp(26px, 5vw, 42px);
+        margin-bottom: 15px;
+    }
 
-footer {
-    background: #073e2b;
-    color: white;
-    text-align: center;
-    padding: 25px;
-    margin-top: 40px;
-}
-</style>
+    .hero p {
+        font-size: 17px;
+    }
+
+
+    .search-box {
+        background: white;
+        padding: 20px;
+        max-width: 900px;
+        width: 95%;
+        margin: 30px auto 0;
+        border-radius: 10px;
+
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    input, select, textarea {
+        padding: 13px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+    }
+
+    .search-box input,
+    .search-box select {
+        flex: 1;
+        min-width: 140px;
+    }
+
+    button {
+        background: #087d48;
+        color: white;
+        padding: 13px 25px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #065e37;
+    }
+
+
+    h2 {
+        text-align: center;
+        margin: 40px 0 25px;
+        color: #222;
+    }
+
+    .properties {
+        display: grid;
+        grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+
+        gap: 25px;
+        padding: 20px 7%;
+    }
+
+    .card {
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 3px 12px #0001;
+        transition: transform 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+    }
+
+    .card img {
+        width: 100%;
+        height: 190px;
+        object-fit: cover;
+    }
+
+    .details {
+        padding: 18px;
+    }
+
+    .price {
+        color: #087d48;
+        font-size: 21px;
+        font-weight: bold;
+        margin: 12px 0;
+    }
+
+    /* CONTACT FORM */
+
+    .contact-form {
+        max-width: 650px;
+        width: 92%;
+        margin: 40px auto;
+        padding: 25px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 3px 12px #0001;
+    }
+
+    .contact-form h2 {
+        margin: 10px 0;
+    }
+
+    .contact-form p {
+        text-align: center;
+        margin-bottom: 15px;
+        color: #555;
+    }
+
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+        width: 100%;
+        margin-bottom: 12px;
+    }
+
+    .contact-form textarea {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    .contact-form button {
+        width: 100%;
+    }
+
+    #formMessage {
+        margin-top: 15px;
+        font-weight: bold;
+    }
+
+
+    footer {
+        background: #073e2b;
+        color: white;
+        text-align: center;
+        padding: 25px;
+        margin-top: 40px;
+    }
+
+
+    @media (max-width: 768px) {
+
+        header {
+            flex-direction: column;
+            text-align: center;
+            padding: 18px;
+        }
+
+        nav {
+            justify-content: center;
+        }
+
+        .hero {
+            padding: 65px 15px;
+        }
+
+        .search-box {
+            flex-direction: column;
+        }
+
+        .search-box input,
+        .search-box select,
+        .search-box button {
+            width: 100%;
+        }
+
+        .properties {
+            padding: 15px;
+            gap: 18px;
+        }
+    }
+
+
+    @media (max-width: 480px) {
+
+        .logo {
+            font-size: 23px;
+        }
+
+        nav {
+            gap: 12px;
+        }
+
+        nav a {
+            font-size: 13px;
+        }
+
+        .hero {
+            padding: 55px 12px;
+        }
+
+        .hero h1 {
+            font-size: 27px;
+        }
+
+        .hero p {
+            font-size: 14px;
+        }
+
+        h2 {
+            font-size: 22px;
+        }
+
+        .properties {
+            grid-template-columns: 1fr;
+            padding: 12px;
+        }
+
+        .card img {
+            height: 210px;
+        }
+
+        footer {
+            padding: 22px 12px;
+            font-size: 13px;
+        }
+    }
+
+    </style>
 </head>
 
 <body>
 
+
 <header>
+
     <div class="logo">PropertyHub</div>
+
     <nav>
         <a href="#">Home</a>
         <a href="#properties">Properties</a>
-        <a href="#contact">Contact</a>
+        <a href="#inquiry">Contact</a>
     </nav>
+
 </header>
 
+
 <section class="hero">
+
     <h1>Find Your Dream Property</h1>
+
     <p>Buy, Sell and Rent Properties Across Pakistan</p>
 
     <div class="search-box">
+
         <select id="type">
             <option value="All">All Properties</option>
             <option value="House">House</option>
@@ -157,62 +337,170 @@ footer {
 
         <select id="city">
             <option value="All">All Cities</option>
-            <option>Islamabad</option>
-            <option>Rawalpindi</option>
-            <option>Lahore</option>
-            <option>Karachi</option>
+            <option value="Islamabad">Islamabad</option>
+            <option value="Rawalpindi">Rawalpindi</option>
+            <option value="Lahore">Lahore</option>
+            <option value="Karachi">Karachi</option>
         </select>
 
-        <button onclick="searchProperty()">Search</button>
+        <button onclick="searchProperty()">
+            Search
+        </button>
+
     </div>
+
 </section>
+
 
 <h2 id="properties">Featured Properties</h2>
 
 <div class="properties" id="propertyList">
 
-<div class="card" data-type="House" data-city="Islamabad">
-    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600">
-    <div class="details">
-        <h3>Modern Luxury House</h3>
-        <p>Islamabad, Pakistan</p>
-        <div class="price">PKR 2.5 Crore</div>
-        <p>5 Bedrooms | 4 Bathrooms</p>
+
+    <div class="card"
+         data-type="House"
+         data-city="Islamabad">
+
+        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600"
+             alt="Modern Luxury House">
+
+        <div class="details">
+
+            <h3>Modern Luxury House</h3>
+
+            <p>Islamabad, Pakistan</p>
+
+            <div class="price">PKR 2.5 Crore</div>
+
+            <p>5 Bedrooms | 4 Bathrooms</p>
+
+        </div>
     </div>
+
+
+    <div class="card"
+         data-type="Apartment"
+         data-city="Rawalpindi">
+
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600"
+             alt="Beautiful Apartment">
+
+        <div class="details">
+
+            <h3>Beautiful Apartment</h3>
+
+            <p>Rawalpindi, Pakistan</p>
+
+            <div class="price">PKR 85 Lakh</div>
+
+            <p>3 Bedrooms | 2 Bathrooms</p>
+
+        </div>
+    </div>
+
+    <div class="card"
+         data-type="Plot"
+         data-city="Lahore">
+
+        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600"
+             alt="Residential Plot">
+
+        <div class="details">
+
+            <h3>Residential Plot</h3>
+
+            <p>Lahore, Pakistan</p>
+
+            <div class="price">PKR 60 Lakh</div>
+
+            <p>5 Marla | Residential</p>
+
+        </div>
+    </div>
+
 </div>
 
-<div class="card" data-type="Apartment" data-city="Rawalpindi">
-    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600">
-    <div class="details">
-        <h3>Beautiful Apartment</h3>
-        <p>Rawalpindi, Pakistan</p>
-        <div class="price">PKR 85 Lakh</div>
-        <p>3 Bedrooms | 2 Bathrooms</p>
-    </div>
-</div>
 
-<div class="card" data-type="Plot" data-city="Lahore">
-    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600">
-    <div class="details">
-        <h3>Residential Plot</h3>
-        <p>Lahore, Pakistan</p>
-        <div class="price">PKR 60 Lakh</div>
-        <p>5 Marla | Residential</p>
-    </div>
-</div>
+<section class="contact-form" id="inquiry">
 
-</div>
+    <h2>Get Property Information</h2>
+
+    <p>
+        Fill in your details and our team will contact you.
+    </p>
+
+    <form id="inquiryForm">
+
+        <input
+            type="text"
+            name="name"
+            placeholder="Your Full Name"
+            required
+        >
+
+        <input
+            type="email"
+            name="email"
+            placeholder="Your Email Address"
+            required
+        >
+
+        <input
+            type="tel"
+            name="phone"
+            placeholder="Your Phone Number"
+            required
+        >
+
+        <select name="property" required>
+
+            <option value="">Select Property</option>
+
+            <option>Modern Luxury House</option>
+
+            <option>Beautiful Apartment</option>
+
+            <option>Residential Plot</option>
+
+            <option>Other Property</option>
+
+        </select>
+
+        <textarea
+            name="message"
+            placeholder="What information do you need?"
+            required
+        ></textarea>
+
+        <button type="submit">
+            Send Inquiry
+        </button>
+
+        <p id="formMessage"></p>
+
+    </form>
+
+</section>
+
 
 <footer id="contact">
+
     <h3>PropertyHub Pakistan</h3>
+
     <p>Email: info@propertyhub.pk</p>
+
     <p>© 2026 PropertyHub. All Rights Reserved.</p>
+
 </footer>
 
+
 <script>
+
+
 function searchProperty() {
 
     let type = document.getElementById("type").value;
+
     let city = document.getElementById("city").value;
 
     let cards = document.querySelectorAll(".card");
@@ -220,20 +508,96 @@ function searchProperty() {
     cards.forEach(function(card) {
 
         let propertyType = card.dataset.type;
+
         let propertyCity = card.dataset.city;
 
-        if ((type === "All" || type === propertyType) &&
-            (city === "All" || city === propertyCity)) {
+        if (
+            (type === "All" || type === propertyType) &&
+            (city === "All" || city === propertyCity)
+        ) {
 
             card.style.display = "block";
 
         } else {
+
             card.style.display = "none";
+
         }
 
     });
+
 }
+
+
+const inquiryForm =
+document.getElementById("inquiryForm");
+
+inquiryForm.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const message =
+    document.getElementById("formMessage");
+
+    const button =
+    inquiryForm.querySelector("button");
+
+    button.disabled = true;
+
+    button.textContent = "Sending...";
+
+    try {
+
+        const response = await fetch(
+            "https://your-backend-url.onrender.com/api/inquiry",
+            {
+                method: "POST",
+
+                body: JSON.stringify(
+                    Object.fromEntries(
+                        new FormData(inquiryForm)
+                    )
+                ),
+
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                result.message || "Unable to send inquiry."
+            );
+        }
+
+        message.textContent =
+        "Your inquiry has been sent successfully!";
+
+        message.style.color = "green";
+
+        inquiryForm.reset();
+
+    } catch (error) {
+
+        message.textContent = error.message;
+
+        message.style.color = "red";
+
+    } finally {
+
+        button.disabled = false;
+
+        button.textContent = "Send Inquiry";
+
+    }
+
+});
+
 </script>
 
 </body>
 </html>
+
